@@ -7,24 +7,28 @@
 #include "DHT.h"
 #include <ArduinoJson.h>
 
+// Credentials live in secrets.h, which is git-ignored.
+// Copy secrets.example.h to secrets.h and fill in your own values.
+#include "secrets.h"
+
 #define DHTPIN D3
 #define DHTTYPE DHT22
 
 // WiFi
-const char* ssid = "ifmachado";
-const char* password = "";
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
 
 // ThingSpeak - Canal 1
-unsigned long channel1 = 3145537;      
-const char* writeAPIKey1 = "NMKR9MC4IXMHP2JV";
+unsigned long channel1 = THINGSPEAK_CHANNEL_1;      
+const char* writeAPIKey1 = THINGSPEAK_WRITE_KEY_1;
 
 // ThingSpeak - Canal 2
-unsigned long channel2 = 3147253;      
-const char* writeAPIKey2 = "KETZIA501YV15I7U";
+unsigned long channel2 = THINGSPEAK_CHANNEL_2;      
+const char* writeAPIKey2 = THINGSPEAK_WRITE_KEY_2;
 
 // Supabase
-const char* supabaseUrl = "https://mwuazfgptsqoxcnbzosf.supabase.co";
-const char* supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im13dWF6ZmdwdHNxb3hjbmJ6b3NmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIyNjg5NjEsImV4cCI6MjA3Nzg0NDk2MX0.mnE762xpz5RJMFNrUpc-M51M8LpoENW8bESOwWZJPo4";
+const char* supabaseUrl = SUPABASE_URL;
+const char* supabaseKey = SUPABASE_ANON_KEY;
 const char* tableName = "lecturas";
 
 // NTP Client para obtener hora real
