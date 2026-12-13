@@ -1,0 +1,41 @@
+# Render Blueprint: no dashboard do Render escolha New > Blueprint e selecione este repositório.
+# O firmware/ não é implantado.
+services:
+  # API Express (proxy do ThingSpeak + Supabase)
+  - type: web
+    name: esp8266-dht22-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: THINGSPEAK_CHANNEL_ID
+        sync: false
+      - key: THINGSPEAK_READ_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      # Use a anon key e mantenha o Row Level Security ativo.
+      - key: SUPABASE_KEY
+        sync: false
+      # URL pública do dashboard no Render, ex.: https://esp8266-dht22-dashboard.onrender.com
+      # Vazia = CORS aberto para qualquer origem.
+      - key: FRONTEND_URL
+        sync: false
+
+  # Dashboard React (Create React App) como site estático
+  - type: web
+    name: esp8266-dht22-dashboard
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: build
+    envVars:
+      # URL pública da API no Render, ex.: https://esp8266-dht22-api.onrender.com
+      # É embutida no build: depois de alterá-la, refaça o deploy do site.
+      - key: REACT_APP_BACKEND_URL
+        sync: false
