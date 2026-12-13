@@ -5,7 +5,14 @@ const cors = require('cors');
 const { createClient } = require('@supabase/supabase-js');
 
 const app = express();
-app.use(cors());
+
+// CORS: en producción FRONTEND_URL limita los orígenes permitidos (separados por coma).
+// Sin FRONTEND_URL se acepta cualquier origen (desarrollo local).
+const allowedOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+app.use(cors(allowedOrigins.length ? { origin: allowedOrigins } : undefined));
 app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
@@ -25,6 +32,9 @@ for (const [name, value] of Object.entries({ SUPABASE_URL, SUPABASE_KEY, THINGSP
 }
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// Health check (no consulta servicios externos)
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 // Ruta para obtener feeds desde ThingSpeak (proxy)
 app.get('/api/feeds', async (req, res) => {
