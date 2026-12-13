@@ -7,7 +7,9 @@ import DataTable from './components/DataTable';
 import AlertBox from './components/AlertBox';
 import MLPredictor from './components/MLPredictor';
 
-const BACKEND = 'http://localhost:5000';
+// URL del backend. En producción viene de REACT_APP_BACKEND_URL (se define en el build);
+// en local usa http://localhost:5000.
+const BACKEND = (process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '');
 
 function formatSupabaseData(raw) {
   return (raw || []).map(item => {
