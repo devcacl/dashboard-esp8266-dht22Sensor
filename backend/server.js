@@ -13,8 +13,16 @@ const CHANNEL_ID = process.env.THINGSPEAK_CHANNEL_ID;
 const READ_KEY = process.env.THINGSPEAK_READ_KEY;
 
 // Configuración de Supabase
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://mwuazfgptsqoxcnbzosf.supabase.co';
-const SUPABASE_KEY = process.env.SUPABASE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im13dWF6ZmdwdHNxb3hjbmJ6b3NmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIyNjg5NjEsImV4cCI6MjA3Nzg0NDk2MX0.mnE762xpz5RJMFNrUpc-M51M8LpoENW8bESOwWZJPo4';
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_KEY = process.env.SUPABASE_KEY;
+
+// Fail fast with a clear message instead of a confusing error later on.
+for (const [name, value] of Object.entries({ SUPABASE_URL, SUPABASE_KEY, THINGSPEAK_CHANNEL_ID: CHANNEL_ID, THINGSPEAK_READ_KEY: READ_KEY })) {
+  if (!value) {
+    console.error(`Missing environment variable: ${name}. Copy backend/.env.example to backend/.env.`);
+    process.exit(1);
+  }
+}
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
