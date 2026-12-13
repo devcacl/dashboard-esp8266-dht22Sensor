@@ -67,6 +67,8 @@ export default function MLPredictor({ data }) {
     if (data && data.length > 10) {
       trainModel();
     }
+    // Solo se reentrena cuando cambian los datos; trainModel se recrea en cada render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
   const trainModel = () => {

@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, 
+  ResponsiveContainer, XAxis, YAxis, CartesianGrid,
   Tooltip, Legend, ReferenceLine, Area, AreaChart
 } from 'recharts';
 
