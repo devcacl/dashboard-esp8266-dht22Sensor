@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Local secrets (copy the .example files instead)
+.env
+.env.*
+!.env.example
+firmware/**/secrets.h
+
+# Build output
+frontend/build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
