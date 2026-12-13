@@ -19,6 +19,49 @@ Projeto acadêmico desenvolvido no **IFSULDEMINAS – Campus Machado**, integran
 
 ---
 
+## 🚀 Como executar
+
+Estrutura do repositório:
+
+```
+backend/    API Express (proxy do ThingSpeak + Supabase)
+frontend/   Dashboard React
+firmware/   Sketch Arduino do ESP8266 + DHT22
+```
+
+**Backend**
+
+```bash
+cd backend
+cp .env.example .env   # preencha as chaves do ThingSpeak e do Supabase
+npm ci
+npm start
+```
+
+**Frontend**
+
+```bash
+cd frontend
+npm ci
+npm start
+```
+
+**Firmware:** copie `firmware/ESP8266-DHT22.v3/secrets.example.h` para `secrets.h`, preencha Wi‑Fi, ThingSpeak e Supabase e grave pelo Arduino IDE. O arquivo `secrets.h` não é versionado.
+
+
+## ☁️ Deploy no Render
+
+O repositório inclui um Blueprint (`render.yaml`) com dois serviços no plano gratuito: a API Express (`esp8266-dht22-api`, health check em `/health`) e o dashboard React como site estático (`esp8266-dht22-dashboard`). O firmware não é implantado.
+
+1. No Render, escolha **New > Blueprint** e selecione este repositório (e a branch que contém o `render.yaml`).
+2. Preencha as variáveis de ambiente que o Render pedir:
+   - API: `THINGSPEAK_CHANNEL_ID`, `THINGSPEAK_READ_KEY`, `SUPABASE_URL`, `SUPABASE_KEY` (anon key, com RLS ativo) e `FRONTEND_URL` (URL do dashboard, ex.: `https://esp8266-dht22-dashboard.onrender.com`; vazia = qualquer origem).
+   - Site estático: `REACT_APP_BACKEND_URL` (URL da API, ex.: `https://esp8266-dht22-api.onrender.com`).
+3. Depois do primeiro deploy, copie a URL real da API no Render para `REACT_APP_BACKEND_URL` do site estático e refaça o deploy dele (o valor é embutido no build). Faça o mesmo com `FRONTEND_URL` na API se a URL do dashboard for diferente.
+
+> Serviços web gratuitos dormem após 15 minutos sem tráfego; a primeira requisição depois disso pode levar cerca de um minuto.
+
+
 ## 📖 Introdução
 
 Este projeto tem como objetivo o desenvolvimento de um **agente reativo inteligente**, capaz de monitorar **temperatura** e **umidade** do ambiente utilizando o microcontrolador **ESP8266** e o sensor **DHT22**.
@@ -99,7 +142,7 @@ O código foi desenvolvido em **C++ (Arduino)** utilizando as bibliotecas:
 
 ---
 
-## 🖥️ Backend (Nest.js / Node.js)
+## 🖥️ Backend (Node.js / Express)
 
 Funções principais:
 
