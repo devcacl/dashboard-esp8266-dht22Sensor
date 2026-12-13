@@ -19,6 +19,36 @@ Projeto acadêmico desenvolvido no **IFSULDEMINAS – Campus Machado**, integran
 
 ---
 
+## 🚀 Como executar
+
+Estrutura do repositório:
+
+```
+backend/    API Express (proxy do ThingSpeak + Supabase)
+frontend/   Dashboard React
+firmware/   Sketch Arduino do ESP8266 + DHT22
+```
+
+**Backend**
+
+```bash
+cd backend
+cp .env.example .env   # preencha as chaves do ThingSpeak e do Supabase
+npm ci
+npm start
+```
+
+**Frontend**
+
+```bash
+cd frontend
+npm ci
+npm start
+```
+
+**Firmware:** copie `firmware/ESP8266-DHT22.v3/secrets.example.h` para `secrets.h`, preencha Wi‑Fi, ThingSpeak e Supabase e grave pelo Arduino IDE. O arquivo `secrets.h` não é versionado.
+
+
 ## 📖 Introdução
 
 Este projeto tem como objetivo o desenvolvimento de um **agente reativo inteligente**, capaz de monitorar **temperatura** e **umidade** do ambiente utilizando o microcontrolador **ESP8266** e o sensor **DHT22**.
@@ -99,7 +129,7 @@ O código foi desenvolvido em **C++ (Arduino)** utilizando as bibliotecas:
 
 ---
 
-## 🖥️ Backend (Nest.js / Node.js)
+## 🖥️ Backend (Node.js / Express)
 
 Funções principais:
 
